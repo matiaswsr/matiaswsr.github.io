@@ -6,101 +6,255 @@
 <title>Matías Santos · Desarrollo Fullstack y Telecomunicaciones</title>
 <meta name="description" content="Desarrollador fullstack, especialista en redes de telecomunicaciones y docente. Montevideo, Uruguay.">
 <link rel="stylesheet" href="assets/styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+// Desde el inicio, para que el alto de la página sea el definitivo y al recargar se conserve el lugar
+document.documentElement.classList.add('js');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mov');
+</script>
 </head>
-<body class="bg-slate-950 font-sans text-slate-300 antialiased selection:bg-emerald-400/30">
-<div id="progreso" class="fixed inset-x-0 top-0 z-50 h-1 origin-left scale-x-0 bg-linear-to-r from-indigo-500 to-emerald-400"></div>
+<body>
 
-<header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/80 backdrop-blur">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-    <a href="#inicio" class="text-lg font-bold text-white">Matías <span class="gradient-text">Santos</span></a>
-    <div class="hidden gap-7 text-sm md:flex"><a href="#sobre-mi" class="transition hover:text-emerald-300">Sobre mí</a><a href="#experiencia" class="transition hover:text-emerald-300">Experiencia</a><a href="#docencia" class="transition hover:text-emerald-300">Docencia</a><a href="#habilidades" class="transition hover:text-emerald-300">Habilidades</a><a href="#formacion" class="transition hover:text-emerald-300">Formación</a><a href="#contacto" class="transition hover:text-emerald-300">Contacto</a></div>
-    <button id="menu-btn" type="button" class="cursor-pointer rounded-lg border border-white/15 px-3 py-1.5 text-sm md:hidden" aria-expanded="false" aria-controls="menu-movil">Menú</button>
-  </nav>
-  <div id="menu-movil" class="hidden border-t border-white/10 px-6 py-4 md:hidden"><div class="flex flex-col gap-3"><a href="#sobre-mi" class="transition hover:text-emerald-300">Sobre mí</a><a href="#experiencia" class="transition hover:text-emerald-300">Experiencia</a><a href="#docencia" class="transition hover:text-emerald-300">Docencia</a><a href="#habilidades" class="transition hover:text-emerald-300">Habilidades</a><a href="#formacion" class="transition hover:text-emerald-300">Formación</a><a href="#contacto" class="transition hover:text-emerald-300">Contacto</a></div></div>
+<a href="#inicio" class="marca">Matías Santos</a>
+<header class="cabecera">
+  <button id="menu-btn" type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav><div id="menu" class="menu">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#docencia">Docencia</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </div></nav>
 </header>
 
 <main>
-<section id="inicio" class="relative overflow-hidden">
-  <div class="pointer-events-none absolute -top-40 -left-40 size-[32rem] rounded-full bg-indigo-600/25 blur-3xl"></div>
-  <div class="pointer-events-none absolute -right-40 bottom-0 size-[28rem] rounded-full bg-emerald-500/20 blur-3xl"></div>
-  <div class="section relative grid items-center gap-12 md:grid-cols-[1.4fr_1fr] md:py-28">
-    <div class="animate-rise">
-      <p class="mb-4 inline-block rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1 text-sm text-emerald-300">Montevideo, Uruguay</p>
-      <h1 class="text-5xl font-extrabold tracking-tight text-white sm:text-7xl">Matías <span class="gradient-text">Santos</span></h1>
-      <p class="mt-5 text-xl font-medium text-slate-200 sm:text-2xl">Desarrollador Fullstack · Especialista en Redes de Telecomunicaciones · Docente</p>
-      <p class="mt-5 max-w-xl leading-relaxed text-slate-400">Más de 20 años en ANTEL uniendo dos mundos: la operación del núcleo de la red móvil y el desarrollo de software que la hace más eficiente.</p>
-      <div class="mt-8 flex flex-wrap gap-4">
-        <a href="#contacto" class="rounded-full bg-linear-to-r from-indigo-500 to-emerald-500 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-500/25 transition duration-300 hover:scale-105">Contactarme</a>
-        <a href="#experiencia" class="rounded-full border border-white/15 px-6 py-3 font-semibold text-slate-200 transition duration-300 hover:border-emerald-400 hover:text-emerald-300">Ver experiencia</a>
-      </div>
+<section id="inicio" class="apertura">
+  <div class="retrato"><img src="assets/img/matias-bn.jpg" width="720" height="720" alt="Foto de Matías Santos"></div>
+  <div class="portada">
+    <canvas class="celdas" aria-hidden="true"></canvas>
+    <div class="portada-texto">
+      <p class="lugar">Montevideo, Uruguay</p>
+      <h1><span>Matías</span> <span>Santos</span></h1>
+      <ul class="roles">
+      <li>Desarrollador Fullstack</li>
+      <li>Especialista en Redes de Telecomunicaciones</li>
+      <li>Docente</li>
+    </ul>
+      <div class="acciones">
+      <a href="#contacto" class="boton boton-lleno">Contactarme</a>
+      <a href="#experiencia" class="boton">Ver experiencia</a>
     </div>
-    <div class="order-first mx-auto animate-float md:order-last">
-      <div class="relative size-64 transition duration-500 hover:scale-105 sm:size-80">
-        <div class="absolute -inset-2 animate-ring rounded-full bg-conic from-indigo-500 via-emerald-400 to-indigo-500"></div>
-        <img src="assets/img/matias.jpg" width="720" height="720" alt="Foto de Matías Santos" class="relative size-full rounded-full border-8 border-slate-950 object-cover">
-      </div>
     </div>
   </div>
-  <div class="relative mx-auto grid max-w-6xl grid-cols-2 gap-4 px-6 pb-12 lg:grid-cols-4"><div class="card reveal text-center"><p class="gradient-text text-2xl font-extrabold sm:text-3xl">+20</p><p class="mt-1 text-sm text-slate-400">años en ANTEL</p></div><div class="card reveal text-center"><p class="gradient-text text-2xl font-extrabold sm:text-3xl">1 h → 10 min</p><p class="mt-1 text-sm text-slate-400">por tarea automatizada</p></div><div class="card reveal text-center"><p class="gradient-text text-2xl font-extrabold sm:text-3xl">2G–5G</p><p class="mt-1 text-sm text-slate-400">y VoLTE en el core móvil</p></div><div class="card reveal text-center"><p class="gradient-text text-2xl font-extrabold sm:text-3xl">24/7</p><p class="mt-1 text-sm text-slate-400">guardia en producción</p></div></div>
-</section>
-
-<section id="sobre-mi" class="section">
-  <h2 class="title reveal">Sobre <span class="gradient-text">mí</span></h2>
-  <p class="reveal mb-10 max-w-3xl text-lg leading-relaxed">Soy Analista en Tecnologías de la Información, con un perfil amplio que combina desarrollo, telecomunicaciones y docencia. Busco integrar equipos o proyectos de desarrollo, y roles de especialista de redes o supervisión técnica en telecomunicaciones e infraestructura.</p>
-  <div class="grid gap-6 md:grid-cols-2"><article class="card reveal"><h3 class="text-xl font-semibold text-white">Desarrollo Fullstack</h3><p class="mt-3 leading-relaxed text-slate-300">Diseño y desarrollo APIs REST y aplicaciones web en Python (Django, Flask, FastAPI), y automatizo la operación de la red mediante scripts.</p><ul class="mt-5 flex flex-wrap gap-2"><li class="chip">Python</li><li class="chip">APIs REST</li><li class="chip">JavaScript</li><li class="chip">SQL</li></ul></article><article class="card reveal"><h3 class="text-xl font-semibold text-white">Redes y Telecomunicaciones</h3><p class="mt-3 leading-relaxed text-slate-300">Opero y mantengo el core de red móvil, doy soporte de roaming a operadores del exterior y coordino junto Huawei y Ericsson upgrades y trabajos nocturnos.</p><ul class="mt-5 flex flex-wrap gap-2"><li class="chip">Core móvil</li><li class="chip">EPC</li><li class="chip">Roaming</li><li class="chip">Señalización</li></ul></article></div>
-</section>
-
-<section id="experiencia" class="section">
-  <h2 class="title reveal">Experiencia <span class="gradient-text">profesional</span></h2>
-  <p class="reveal -mt-6 mb-10 text-slate-400">ANTEL · Administración Nacional de Telecomunicaciones · Setiembre 2005 – Actualidad</p>
-  <ol class="space-y-8 border-l border-white/10"><li class="reveal relative pl-8"><span class="absolute top-7 -left-2 size-4 rounded-full border-4 border-slate-950 bg-emerald-400"></span><article class="card"><p class="text-sm font-medium text-emerald-300">Julio 2013 – Actualidad</p><h3 class="mt-1 text-xl font-semibold text-white">Especialista Técnico de Red de Núcleo y Desarrollador</h3><p class="text-sm text-slate-400">Unidad Operaciones de Red de Núcleo</p><ul class="mt-4 space-y-2 text-slate-300"><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Automatización de tareas de red mediante generación de scripts: de más de 1 hora a unos 10 minutos por tarea.</span></li><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Diseño y desarrollo de APIs REST (Django, Flask, FastAPI) con interfaz web para la unidad: gestión de VPNs, registro de tareas y consulta de datos de operadores extranjeros (VLRs).</span></li><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Operación y mantenimiento del core móvil (2G/3G/4G/5G y VoLTE): EPC / Packet Core Huawei y seguimiento del core de circuitos Ericsson, con guardia 24/7.</span></li><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Coordinación, junto a Huawei y Ericsson, de upgrades y trabajos nocturnos en toda la red, con ciclo mensual de actualización.</span></li><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Roaming IN/OUT: puesta en marcha de servicios con operadores extranjeros, pruebas de funcionalidades, supervisión de enlaces internacionales y reclamos.</span></li><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Análisis de señalización con Wireshark para resolver incidencias de roaming y SMS Interworking.</span></li><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Soporte de 3er nivel a call center y Reclamos; gestión de abonados en HLR/HSS.</span></li><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Operación de los gestores de equipos Huawei y monitoreo de los servicios de la red móvil.</span></li></ul></article></li><li class="reveal relative pl-8"><span class="absolute top-7 -left-2 size-4 rounded-full border-4 border-slate-950 bg-emerald-400"></span><article class="card"><p class="text-sm font-medium text-emerald-300">Agosto 2011 – Julio 2013</p><h3 class="mt-1 text-xl font-semibold text-white">Operación y soporte de servicios de valor agregado</h3><p class="text-sm text-slate-400">Unidad Servicios de Valor Agregado</p><ul class="mt-4 space-y-2 text-slate-300"><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Operación y soporte de 3er nivel de SMSC, MMSC, USSD, prepago de datos y transporte de SMS/MMS.</span></li><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Administración de la base de datos SQL y del sistema de gestión de reclamos de Antel Móvil.</span></li><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Interacción con socios de negocio y proveedores; documentación de servicios, manuales y diagramas.</span></li></ul></article></li><li class="reveal relative pl-8"><span class="absolute top-7 -left-2 size-4 rounded-full border-4 border-slate-950 bg-emerald-400"></span><article class="card"><p class="text-sm font-medium text-emerald-300">Setiembre 2005 – Agosto 2011</p><h3 class="mt-1 text-xl font-semibold text-white">Soporte técnico a clientes y fuerza de ventas</h3><p class="text-sm text-slate-400">Unidad Apoyo Técnico</p><ul class="mt-4 space-y-2 text-slate-300"><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Configuración de terminales, módems y conexiones de datos 3G/GSM para clientes corporativos y fuerza de ventas.</span></li><li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>Elaboración de manuales de configuración y análisis de reclamos técnicos.</span></li></ul></article></li></ol>
-</section>
-
-<section id="docencia" class="section">
-  <h2 class="title reveal">Docencia</h2>
-  <div class="grid gap-6 sm:grid-cols-2"><article class="card reveal"><p class="text-sm font-medium text-emerald-300">Agosto 2024 – Actualidad</p><h3 class="mt-1 text-lg font-semibold text-white">Programación 1, 2 y 3</h3><p class="text-indigo-300">Universidad ORT</p><p class="mt-2 text-sm text-slate-400">Python, POO, Flask y desarrollo de APIs</p></article><article class="card reveal"><p class="text-sm font-medium text-emerald-300">2022 – Actualidad</p><h3 class="mt-1 text-lg font-semibold text-white">Diseño Web 1 y 2</h3><p class="text-indigo-300">UTU</p><p class="mt-2 text-sm text-slate-400">HTML/CSS, Bootstrap, JavaScript y consumo de APIs</p></article><article class="card reveal"><p class="text-sm font-medium text-emerald-300">Marzo 2023 – Agosto 2024</p><h3 class="mt-1 text-lg font-semibold text-white">Programación 1 (Java)</h3><p class="text-indigo-300">Ánima · Bachillerato Tecnológico TIC</p><p class="mt-2 text-sm text-slate-400">Fundamentos de programación en Java</p></article><article class="card reveal"><p class="text-sm font-medium text-emerald-300">Instructor</p><h3 class="mt-1 text-lg font-semibold text-white">Java y JavaScript</h3><p class="text-indigo-300">Centro de Capacitación de ANTEL</p><p class="mt-2 text-sm text-slate-400">Capacitación interna en programación</p></article></div>
-</section>
-
-<section id="habilidades" class="section">
-  <h2 class="title reveal">Habilidades</h2>
-  <div class="mb-8 flex flex-wrap gap-3"><button type="button" data-filtro="todo" aria-pressed="true" class="cursor-pointer rounded-full border border-white/15 px-5 py-2 text-sm font-medium transition hover:border-emerald-400 aria-pressed:border-transparent aria-pressed:bg-linear-to-r aria-pressed:from-indigo-500 aria-pressed:to-emerald-500 aria-pressed:text-white">Todo</button><button type="button" data-filtro="ti" aria-pressed="false" class="cursor-pointer rounded-full border border-white/15 px-5 py-2 text-sm font-medium transition hover:border-emerald-400 aria-pressed:border-transparent aria-pressed:bg-linear-to-r aria-pressed:from-indigo-500 aria-pressed:to-emerald-500 aria-pressed:text-white">Perfil TI</button><button type="button" data-filtro="telco" aria-pressed="false" class="cursor-pointer rounded-full border border-white/15 px-5 py-2 text-sm font-medium transition hover:border-emerald-400 aria-pressed:border-transparent aria-pressed:bg-linear-to-r aria-pressed:from-indigo-500 aria-pressed:to-emerald-500 aria-pressed:text-white">Telecomunicaciones</button></div>
-  <div class="reveal grid gap-6 sm:grid-cols-2 lg:grid-cols-3"><article class="card" data-perfil="ti"><h3 class="mb-4 font-semibold text-white">Backend y APIs</h3><ul class="flex flex-wrap gap-2"><li class="chip">Python</li><li class="chip">Flask</li><li class="chip">FastAPI</li><li class="chip">Django</li><li class="chip">APIs REST</li><li class="chip">Automatización</li><li class="chip">Scripting</li></ul></article><article class="card" data-perfil="ti"><h3 class="mb-4 font-semibold text-white">Frontend</h3><ul class="flex flex-wrap gap-2"><li class="chip">JavaScript</li><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">Bootstrap</li></ul></article><article class="card" data-perfil="ti"><h3 class="mb-4 font-semibold text-white">Datos y otros lenguajes</h3><ul class="flex flex-wrap gap-2"><li class="chip">SQL</li><li class="chip">Java</li><li class="chip">C# (.NET Core)</li><li class="chip">C/C++</li></ul></article><article class="card" data-perfil="telco"><h3 class="mb-4 font-semibold text-white">Core móvil</h3><ul class="flex flex-wrap gap-2"><li class="chip">3G/4G/5G</li><li class="chip">VoLTE</li><li class="chip">EPC / Packet Core</li><li class="chip">HLR/HSS</li><li class="chip">Roaming IN/OUT</li><li class="chip">SMS Interworking</li></ul></article><article class="card" data-perfil="telco"><h3 class="mb-4 font-semibold text-white">Señalización y equipamiento</h3><ul class="flex flex-wrap gap-2"><li class="chip">SS7</li><li class="chip">Diameter</li><li class="chip">Wireshark</li><li class="chip">Huawei</li><li class="chip">Ericsson</li></ul></article><article class="card" data-perfil="ti telco"><h3 class="mb-4 font-semibold text-white">Sistemas y redes</h3><ul class="flex flex-wrap gap-2"><li class="chip">Linux</li><li class="chip">Windows Server</li><li class="chip">macOS</li><li class="chip">LAN / WAN / WiFi</li></ul></article><article class="card" data-perfil="ti telco"><h3 class="mb-4 font-semibold text-white">Competencias</h3><ul class="flex flex-wrap gap-2"><li class="chip">Troubleshooting</li><li class="chip">Guardia 24/7</li><li class="chip">Coordinación con proveedores</li><li class="chip">Documentación técnica</li><li class="chip">Comunicación</li><li class="chip">Docencia</li></ul></article><article class="card" data-perfil="ti telco"><h3 class="mb-4 font-semibold text-white">En formación continua</h3><ul class="flex flex-wrap gap-2"><li class="chip">Arquitectura de software</li><li class="chip">Inteligencia artificial</li></ul></article></div>
-</section>
-
-<section id="formacion" class="section">
-  <h2 class="title reveal">Formación</h2>
-  <article class="reveal mb-6 rounded-2xl bg-linear-to-r from-indigo-600 to-emerald-600 p-8 text-white">
-    <p class="text-sm font-medium uppercase tracking-widest text-white/80">Universidad ORT Uruguay</p>
-    <h3 class="mt-2 text-2xl font-bold">Analista en Tecnologías de la Información</h3>
-  </article>
-  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><li class="card reveal">Analista Programador<span class="block text-sm text-slate-400">Universidad ORT Uruguay</span></li><li class="card reveal">Desarrollador Web<span class="block text-sm text-slate-400">Universidad ORT Uruguay</span></li><li class="card reveal">Técnico en Sistemas Operativos y Redes<span class="block text-sm text-slate-400">Universidad ORT Uruguay</span></li><li class="card reveal">Técnico en Electrónica Informática<span class="block text-sm text-slate-400">Universidad ORT Uruguay</span></li><li class="card reveal">Técnico en Soporte Informático<span class="block text-sm text-slate-400">Universidad ORT Uruguay</span></li><li class="card reveal">Bachillerato en Ingeniería<span class="block text-sm text-slate-400">Secundaria completa</span></li></ul>
-  <div class="mt-10 grid gap-6 md:grid-cols-2">
-    <article class="card reveal"><h3 class="text-lg font-semibold text-white">Certificaciones</h3><p class="mt-3">Certificaciones técnicas Huawei y Ericsson en tecnologías de red de núcleo móvil.</p></article>
-    <article class="card reveal"><h3 class="mb-4 text-lg font-semibold text-white">Idiomas</h3><ul class="flex flex-wrap gap-2"><li class="chip">Español · nativo</li><li class="chip">Portugués · intermedio</li><li class="chip">Inglés · básico</li></ul></article>
+  <div class="debajo">
+    <p class="intro">Más de 20 años en ANTEL uniendo dos mundos: la operación del núcleo de la red móvil y el desarrollo de software que la hace más eficiente.</p>
+    <div class="cifras">
+    <div><p class="cifra">+20</p><p>años en ANTEL</p></div>
+    <div><p class="cifra">1 h → 10 min</p><p>por tarea automatizada</p></div>
+    <div><p class="cifra">2G–5G</p><p>y VoLTE en el core móvil</p></div>
+    <div><p class="cifra">24/7</p><p>guardia en producción</p></div>
+  </div>
   </div>
 </section>
 
-<section id="disponibilidad" class="section">
-  <h2 class="title reveal">Abierto a <span class="gradient-text">oportunidades</span></h2>
-  <p class="reveal mb-10 max-w-3xl text-lg leading-relaxed">Estoy disponible para oportunidades remotas y proyectos, tanto en Latinoamérica como en Europa.</p>
-  <div class="grid gap-6 md:grid-cols-2"><article class="card reveal"><h3 class="text-xl font-semibold text-white">Trabajo remoto</h3><p class="mt-3 leading-relaxed text-slate-300">Para integrar equipos de desarrollo o asumir roles técnicos en redes y telecomunicaciones a distancia.</p><ul class="mt-5 flex flex-wrap gap-2"><li class="chip">Desarrollo Fullstack</li><li class="chip">Telecomunicaciones</li><li class="chip">Supervisión técnica</li></ul></article><article class="card reveal"><h3 class="text-xl font-semibold text-white">Proyectos</h3><p class="mt-3 leading-relaxed text-slate-300">Para colaborar en desarrollo de APIs, aplicaciones web y automatización de tareas.</p><ul class="mt-5 flex flex-wrap gap-2"><li class="chip">APIs REST</li><li class="chip">Aplicaciones web</li><li class="chip">Automatización</li></ul></article></div>
-</section>
-
-<section id="contacto" class="section text-center">
-  <div class="reveal rounded-3xl border border-white/10 bg-linear-to-br from-indigo-950 to-emerald-950 px-6 py-16">
-    <h2 class="title !mb-4">¿Conversamos?</h2>
-    <p class="mx-auto max-w-xl">Estoy abierto a proyectos de desarrollo y a roles técnicos en redes y telecomunicaciones.</p>
-    <div class="mt-8 flex flex-wrap justify-center gap-4">
-      <a href="mailto:matiaswsr@gmail.com" class="rounded-full bg-linear-to-r from-indigo-500 to-emerald-500 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-500/25 transition duration-300 hover:scale-105">matiaswsr@gmail.com</a>
-      <a href="https://www.linkedin.com/in/matias-s-33a52711b" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/15 px-6 py-3 font-semibold text-slate-200 transition duration-300 hover:border-emerald-400 hover:text-emerald-300">LinkedIn</a>
-      <a href="https://github.com/matiaswsr" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/15 px-6 py-3 font-semibold text-slate-200 transition duration-300 hover:border-emerald-400 hover:text-emerald-300">GitHub</a>
+<section id="sobre-mi" class="capitulo">
+  <header class="titular celeste">
+    <canvas class="celdas" aria-hidden="true"></canvas>
+    <h2><span>Sobre mí</span></h2>
+  </header>
+  <div class="contenido">
+    <p class="declaracion">Soy Analista en Tecnologías de la Información, con un perfil amplio que combina desarrollo, telecomunicaciones y docencia. Busco integrar equipos o proyectos de desarrollo, y roles de especialista de redes o supervisión técnica en telecomunicaciones e infraestructura.</p>
+    <div class="grilla">
+      <article class="card">
+        <h3>Desarrollo Fullstack</h3>
+        <p>Diseño y desarrollo APIs REST y aplicaciones web en Python (Django, Flask, FastAPI), y automatizo la operación de la red mediante scripts.</p>
+        <ul class="etiquetas"><li>Python</li><li>APIs REST</li><li>JavaScript</li><li>SQL</li></ul>
+      </article>
+      <article class="card">
+        <h3>Redes y Telecomunicaciones</h3>
+        <p>Opero y mantengo el core de red móvil, doy soporte de roaming a operadores del exterior y coordino junto a Huawei y Ericsson upgrades y trabajos nocturnos.</p>
+        <ul class="etiquetas"><li>Core móvil</li><li>EPC</li><li>Roaming</li><li>Señalización</li></ul>
+      </article>
     </div>
   </div>
+</section>
+
+<section id="experiencia" class="capitulo">
+  <header class="titular marino">
+    <canvas class="celdas" aria-hidden="true"></canvas>
+    <p class="anio" aria-hidden="true">2013</p>
+    <h2><span>Experiencia</span> <span>profesional</span></h2>
+    <p class="bajada">ANTEL · Administración Nacional de Telecomunicaciones · Setiembre 2005 – Actualidad</p>
+  </header>
+  <div class="contenido">
+    <ol class="recorrido">
+      <li data-anio="2013">
+        <article class="card">
+          <p class="fecha">Julio 2013 – Actualidad</p>
+          <h3>Especialista Técnico de Red de Núcleo y Desarrollador</h3>
+          <p class="unidad">Unidad Operaciones de Red de Núcleo</p>
+          <ul class="tareas">
+            <li>Automatización de tareas de red mediante generación de scripts: de más de 1 hora a unos 10 minutos por tarea.</li>
+            <li>Diseño y desarrollo de APIs REST (Django, Flask, FastAPI) con interfaz web para la unidad: gestión de VPNs, registro de tareas y consulta de datos de operadores extranjeros (VLRs).</li>
+            <li>Operación y mantenimiento del core móvil (2G/3G/4G/5G y VoLTE): EPC / Packet Core Huawei y seguimiento del core de circuitos Ericsson, con guardia 24/7.</li>
+            <li>Coordinación, junto a Huawei y Ericsson, de upgrades y trabajos nocturnos en toda la red, con ciclo mensual de actualización.</li>
+            <li>Roaming IN/OUT: puesta en marcha de servicios con operadores extranjeros, pruebas de funcionalidades, supervisión de enlaces internacionales y reclamos.</li>
+            <li>Análisis de señalización con Wireshark para resolver incidencias de roaming y SMS Interworking.</li>
+            <li>Soporte de 3er nivel a call center y Reclamos; gestión de abonados en HLR/HSS.</li>
+            <li>Operación de los gestores de equipos Huawei y monitoreo de los servicios de la red móvil.</li>
+          </ul>
+        </article>
+      </li>
+      <li data-anio="2011">
+        <article class="card">
+          <p class="fecha">Agosto 2011 – Julio 2013</p>
+          <h3>Operación y soporte de servicios de valor agregado</h3>
+          <p class="unidad">Unidad Servicios de Valor Agregado</p>
+          <ul class="tareas">
+            <li>Operación y soporte de 3er nivel de SMSC, MMSC, USSD, prepago de datos y transporte de SMS/MMS.</li>
+            <li>Administración de la base de datos SQL y del sistema de gestión de reclamos de Antel Móvil.</li>
+            <li>Interacción con socios de negocio y proveedores; documentación de servicios, manuales y diagramas.</li>
+          </ul>
+        </article>
+      </li>
+      <li data-anio="2005">
+        <article class="card">
+          <p class="fecha">Setiembre 2005 – Agosto 2011</p>
+          <h3>Soporte técnico a clientes y fuerza de ventas</h3>
+          <p class="unidad">Unidad Apoyo Técnico</p>
+          <ul class="tareas">
+            <li>Configuración de terminales, módems y conexiones de datos 3G/GSM para clientes corporativos y fuerza de ventas.</li>
+            <li>Elaboración de manuales de configuración y análisis de reclamos técnicos.</li>
+          </ul>
+        </article>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="docencia" class="capitulo">
+  <header class="titular claro">
+    <canvas class="celdas" aria-hidden="true"></canvas>
+    <h2><span>Docencia</span></h2>
+  </header>
+  <div class="contenido">
+    <div class="filas">
+    <article class="fila">
+      <p class="fecha">Agosto 2024 – Actualidad</p>
+      <h3>Programación 1, 2 y 3</h3>
+      <p class="institucion">Universidad ORT</p>
+      <p>Python, POO, Flask y desarrollo de APIs</p>
+    </article>
+    <article class="fila">
+      <p class="fecha">2022 – Actualidad</p>
+      <h3>Diseño Web 1 y 2</h3>
+      <p class="institucion">UTU</p>
+      <p>HTML/CSS, Bootstrap, JavaScript y consumo de APIs</p>
+    </article>
+    <article class="fila">
+      <p class="fecha">Marzo 2023 – Agosto 2024</p>
+      <h3>Programación 1 (Java)</h3>
+      <p class="institucion">Ánima · Bachillerato Tecnológico TIC</p>
+      <p>Fundamentos de programación en Java</p>
+    </article>
+    <article class="fila">
+      <p class="fecha">Instructor</p>
+      <h3>Java y JavaScript</h3>
+      <p class="institucion">Centro de Capacitación de ANTEL</p>
+      <p>Capacitación interna en programación</p>
+    </article>
+    </div>
+  </div>
+</section>
+
+<section id="habilidades" class="capitulo">
+  <header class="titular celeste">
+    <canvas class="celdas" aria-hidden="true"></canvas>
+    <h2><span>Habilidades</span></h2>
+  </header>
+  <div class="contenido">
+    <div class="filtros">
+      <button type="button" data-filtro="todo" aria-pressed="true">Todo</button>
+      <button type="button" data-filtro="ti" aria-pressed="false">Perfil TI</button>
+      <button type="button" data-filtro="telco" aria-pressed="false">Telecomunicaciones</button>
+    </div>
+    <div class="grupos">
+      <article class="grupo" data-perfil="ti"><h3>Backend y APIs</h3><ul class="etiquetas"><li>Python</li><li>Flask</li><li>FastAPI</li><li>Django</li><li>APIs REST</li><li>Automatización</li><li>Scripting</li></ul></article>
+      <article class="grupo" data-perfil="ti"><h3>Frontend</h3><ul class="etiquetas"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul></article>
+      <article class="grupo" data-perfil="ti"><h3>Datos y otros lenguajes</h3><ul class="etiquetas"><li>SQL</li><li>Java</li><li>C# (.NET Core)</li><li>C/C++</li></ul></article>
+      <article class="grupo" data-perfil="telco"><h3>Core móvil</h3><ul class="etiquetas"><li>3G/4G/5G</li><li>VoLTE</li><li>EPC / Packet Core</li><li>HLR/HSS</li><li>Roaming IN/OUT</li><li>SMS Interworking</li></ul></article>
+      <article class="grupo" data-perfil="telco"><h3>Señalización y equipamiento</h3><ul class="etiquetas"><li>SS7</li><li>Diameter</li><li>Wireshark</li><li>Huawei</li><li>Ericsson</li></ul></article>
+      <article class="grupo" data-perfil="ti telco"><h3>Sistemas y redes</h3><ul class="etiquetas"><li>Linux</li><li>Windows Server</li><li>macOS</li><li>LAN / WAN / WiFi</li></ul></article>
+      <article class="grupo" data-perfil="ti telco"><h3>Competencias</h3><ul class="etiquetas"><li>Troubleshooting</li><li>Guardia 24/7</li><li>Coordinación con proveedores</li><li>Documentación técnica</li><li>Comunicación</li><li>Docencia</li></ul></article>
+      <article class="grupo" data-perfil="ti telco"><h3>En formación continua</h3><ul class="etiquetas"><li>Arquitectura de software</li><li>Inteligencia artificial</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="formacion" class="capitulo">
+  <header class="titular marino">
+    <canvas class="celdas" aria-hidden="true"></canvas>
+    <h2><span>Formación</span></h2>
+  </header>
+  <div class="contenido">
+    <article class="titulo-principal">
+      <p>Universidad ORT Uruguay</p>
+      <h3>Analista en Tecnologías de la Información</h3>
+    </article>
+    <ul class="estudios">
+      <li>Analista Programador<span>Universidad ORT Uruguay</span></li>
+      <li>Desarrollador Web<span>Universidad ORT Uruguay</span></li>
+      <li>Técnico en Sistemas Operativos y Redes<span>Universidad ORT Uruguay</span></li>
+      <li>Técnico en Electrónica Informática<span>Universidad ORT Uruguay</span></li>
+      <li>Técnico en Soporte Informático<span>Universidad ORT Uruguay</span></li>
+      <li>Bachillerato en Ingeniería<span>Secundaria completa</span></li>
+    </ul>
+    <div class="extras">
+      <article><h3>Certificaciones</h3><p>Certificaciones técnicas Huawei y Ericsson en tecnologías de red de núcleo móvil.</p></article>
+      <article><h3>Idiomas</h3><ul class="etiquetas"><li>Español · nativo</li><li>Portugués · intermedio</li><li>Inglés · básico</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="disponibilidad" class="capitulo">
+  <header class="titular sol">
+    <canvas class="celdas" aria-hidden="true"></canvas>
+    <h2><span>Abierto a</span> <span>oportunidades</span></h2>
+    <p class="bajada">Estoy disponible para oportunidades remotas y proyectos, tanto en Latinoamérica como en Europa.</p>
+  </header>
+  <div class="contenido">
+    <div class="grilla">
+      <article class="card">
+        <h3>Trabajo remoto</h3>
+        <p>Para integrar equipos de desarrollo o asumir roles técnicos en redes y telecomunicaciones a distancia.</p>
+        <ul class="etiquetas"><li>Desarrollo Fullstack</li><li>Telecomunicaciones</li><li>Supervisión técnica</li></ul>
+      </article>
+      <article class="card">
+        <h3>Proyectos</h3>
+        <p>Para colaborar en desarrollo de APIs, aplicaciones web y automatización de tareas.</p>
+        <ul class="etiquetas"><li>APIs REST</li><li>Aplicaciones web</li><li>Automatización</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <canvas class="celdas" aria-hidden="true"></canvas>
+  <h2>¿Conversamos?</h2>
+  <p>Estoy abierto a proyectos de desarrollo y a roles técnicos en redes y telecomunicaciones.</p>
+  <div class="contacto-enlaces">
+      <a href="mailto:matiaswsr@gmail.com" class="correo">matiaswsr@gmail.com</a>
+      <a href="https://www.linkedin.com/in/matias-s-33a52711b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/matiaswsr" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  <footer>© 2026 Matías Santos · Montevideo, Uruguay</footer>
 </section>
 </main>
 
-<footer class="border-t border-white/10 py-8 text-center text-sm text-slate-500">© 2026 Matías Santos · Montevideo, Uruguay</footer>
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/vendor/SplitText.min.js"></script>
+<script src="assets/js/celdas.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
