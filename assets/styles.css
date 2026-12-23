@@ -116,6 +116,8 @@ h1 { margin: .75rem 0 clamp(1.25rem, 3.5vh, 2.25rem) -.03em; color: var(--marino
 .card h3 { font-size: var(--t-4); font-weight: 700; font-stretch: 112%; line-height: 1.1; letter-spacing: -.03em; }
 .card h3 + p { margin-top: .875rem; font-size: var(--t-2); }
 .grilla .etiquetas { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 2rem; color: var(--tinta); font-weight: 650; }
+/* Lugar para las celdas de Contacto, que sobresalen 34vh */
+#disponibilidad .contenido { padding-bottom: calc(34vh + 3rem); }
 #disponibilidad .grilla { margin-top: 0; }
 #disponibilidad .card { min-height: 62vh; display: flex; flex-direction: column; }
 #disponibilidad .etiquetas { margin-top: auto; padding-top: 2.5rem; }
