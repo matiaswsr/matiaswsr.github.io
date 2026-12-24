@@ -55,6 +55,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .menu a::after { content: attr(data-texto) / ""; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
 .menu-btn { display: none; }
 
+/* Selector de idioma: la pastilla se desliza hacia el idioma activo */
+
+.idiomas { position: relative; display: grid; flex: none; grid-template-columns: 1fr 1fr; margin-left: clamp(.875rem, 1.7vw, 1.75rem); padding: 3px; border-radius: 6px; background: rgb(15 37 67 / .1); view-transition-name: idiomas; }
+.idiomas::before { content: ""; position: absolute; inset: 3px 50% 3px 3px; border-radius: 4px; background: var(--marino); transition: transform .4s cubic-bezier(.65, 0, .35, 1); }
+html[lang="es"] .idiomas::before { transform: translateX(100%); }
+.idiomas button { position: relative; padding: .25rem .5625rem; border: 0; border-radius: 4px; background: none; color: var(--marino); font-size: .8125rem; font-weight: 650; line-height: 1.375rem; letter-spacing: .02em; transition: color .3s; }
+.idiomas button[aria-pressed="true"] { color: #fff; }
+.idiomas button[aria-pressed="false"]:hover { text-decoration: underline; text-underline-offset: .3em; }
+html:not(.js) .idiomas { display: none; }
+
+/* Al cambiar de idioma los textos se funden; el selector queda por encima, con su propio movimiento */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+::view-transition-old(idiomas) { display: none; }
+::view-transition-new(idiomas) { animation: none; }
+
+/* Con menos ancho, el menú se ajusta para seguir en una línea junto al selector */
+@media (min-width: 60.01rem) and (max-width: 88rem) {
+  .cabecera { padding-left: .75rem; }
+  .menu { column-gap: 1.4vw; font-size: clamp(.8125rem, 1.17vw, .9375rem); }
+  .idiomas { margin-left: 1.4vw; }
+}
+
 /* Capítulos: panel a la izquierda, contenido a la derecha */
 
 .capitulo { display: grid; grid-template-columns: var(--panel) minmax(0, 1fr); }
@@ -127,6 +149,10 @@ h1 { margin: .75rem 0 clamp(1.25rem, 3.5vh, 2.25rem) -.03em; color: var(--marino
 .recorrido { display: grid; gap: 1.5rem; }
 .recorrido > li { position: sticky; top: var(--tope, 5rem); }
 .no-apilar .recorrido > li { position: static; }
+.mov .recorrido { gap: 0; }
+.mov .recorrido > li + li { margin-top: var(--espera, 1.5rem); }
+/* El relleno inferior de la sección (8rem) ya es parte de la última espera */
+.mov .recorrido::after { content: ""; height: max(0px, var(--cola, 0px) - 8rem); }
 .recorrido .card { padding: clamp(1.5rem, 3vw, 2.75rem); border-radius: 10px; background: #eaf3fb; transform-origin: 50% 0; }
 .recorrido li:nth-child(2) .card { background: #dcecf8; }
 .recorrido li:nth-child(3) .card { background: #cde4f6; }
@@ -192,6 +218,8 @@ html:not(.js) .contacto { background: var(--celeste); }
   .cabecera { justify-content: flex-end; height: 3.5rem; }
   .menu-btn { display: block; padding: .4375rem .875rem; border: 0; border-radius: 6px; background: var(--marino); color: #fff; font-weight: 600; }
   html:not(.js) .menu-btn { display: none; }
+  .idiomas { order: -1; margin: 0 .5rem 0 0; }
+  .idiomas button { padding-block: .4375rem; }
   .menu { position: fixed; inset: 0; z-index: -1; display: none; flex-direction: column; flex-wrap: nowrap; justify-content: center; gap: 1rem; padding: var(--aire); background: var(--celeste); color: var(--marino); font-size: 2.125rem; font-weight: 750; font-stretch: 112%; line-height: 1.15; letter-spacing: -.03em; }
   .menu.abierto { display: flex; }
   .capitulo { grid-template-columns: minmax(0, 1fr); }
@@ -219,4 +247,7 @@ html:not(.js) .contacto { background: var(--celeste); }
   .estudios, .extras { grid-template-columns: minmax(0, 1fr); }
   .titulo-principal h3 { margin-top: 2.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .idiomas::before, .idiomas button { transition: none; }
+}

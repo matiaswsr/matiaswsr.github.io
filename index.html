@@ -28,6 +28,7 @@
 document.documentElement.classList.add('js');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mov');
 </script>
+<script src="assets/js/idioma.js"></script>
 </head>
 <body>
 
@@ -42,6 +43,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
       <a href="#formacion">Formación</a>
       <a href="#contacto">Contacto</a>
     </div></nav>
+  <div class="idiomas" role="group" aria-label="Idioma">
+    <button type="button" data-idioma="en" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+    <button type="button" data-idioma="es" lang="es" aria-label="ES, Español" aria-pressed="true">ES</button>
+  </div>
 </header>
 
 <main>
@@ -100,7 +105,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
   <header class="titular marino">
     <canvas class="celdas" aria-hidden="true"></canvas>
     <p class="anio" aria-hidden="true">2013</p>
-    <h2><span>Experiencia</span> <span>profesional</span></h2>
+    <h2><span data-en="Professional">Experiencia</span> <span data-en="experience">profesional</span></h2>
     <p class="bajada">ANTEL · Administración Nacional de Telecomunicaciones · Setiembre 2005 – Actualidad</p>
   </header>
   <div class="contenido">
@@ -267,6 +272,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
   <footer>© 2026 Matías Santos · Montevideo, Uruguay</footer>
 </section>
 </main>
+
+<script>if (Idioma.actual === 'en') Idioma.aplicar('en');</script>
 
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>

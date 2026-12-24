@@ -8,11 +8,12 @@ const ESTRECHO = '75%', ANCHO = '125%';
 /* Menú */
 const boton = $('#menu-btn');
 const menu = $('#menu');
-menu.querySelectorAll('a').forEach((a) => { a.dataset.texto = a.textContent; });
+const reservarNegrita = () => menu.querySelectorAll('a').forEach((a) => { a.dataset.texto = a.textContent; });
+reservarNegrita();
 const abrirMenu = (abierto) => {
   menu.classList.toggle('abierto', abierto);
   boton.setAttribute('aria-expanded', String(abierto));
-  boton.textContent = abierto ? 'Cerrar' : 'Menú';
+  boton.textContent = Idioma.t(abierto ? 'Cerrar' : 'Menú');
 };
 boton.addEventListener('click', () => abrirMenu(!menu.classList.contains('abierto')));
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) abrirMenu(false); });
@@ -37,9 +38,16 @@ const ajustarTitulares = () => {
   ajustar(correo, [correo]);
 };
 
-/* Cada card se detiene cuando ya se pudo leer su final */
+/* Cada card se detiene cuando ya se pudo leer su final y queda sola durante un tramo de lectura:
+   algo más de media pantalla de scroll, o lo que necesite para detenerse antes de que asome la siguiente */
 const ajustarPila = () => $$('.recorrido > li').forEach((li) => {
-  li.style.setProperty('--tope', `${Math.min(80, innerHeight - li.offsetHeight - 24)}px`);
+  const tope = Math.min(80, innerHeight - li.offsetHeight - 24);
+  const llegada = innerHeight - li.offsetHeight - tope;
+  const lectura = Math.max(innerHeight * 0.55, llegada + innerHeight * 0.15);
+  li.style.setProperty('--tope', `${tope}px`);
+  // La espera va en lo que sigue a la card: un margen propio la soltaría antes de quedar tapada
+  if (li.nextElementSibling) li.nextElementSibling.style.setProperty('--espera', `${lectura}px`);
+  else li.parentElement.style.setProperty('--cola', `${lectura}px`);
 });
 
 /* Mosaicos */
@@ -102,15 +110,16 @@ const iniciar = () => {
   ScrollTrigger.addEventListener('refresh', ubicar);
   ubicar();
 
-  const mm = gsap.matchMedia();
-  mm.add('(prefers-reduced-motion: reduce)', () => {
+  // Al cambiar de idioma la portada se vuelve a armar ya encendida, sin repetir su entrada
+  let conEntrada = true;
+  const sinMovimiento = () => {
     raiz.classList.add('no-apilar');
     mosaicos.portada.nivel = 1;
     mosaicos.paneles.forEach((p) => { p.nivel = 0.35; });
     medirMosaicos();
     return () => raiz.classList.remove('no-apilar');
-  });
-  mm.add({ mov: '(prefers-reduced-motion: no-preference)', dos: '(min-width: 60.01rem)' }, (ctx) => {
+  };
+  const conMovimiento = (ctx) => {
     const { mov, dos } = ctx.conditions;
     if (!mov) return;
     raiz.classList.add('mov');
@@ -127,12 +136,13 @@ const iniciar = () => {
       if (estado.salida < 1) portada.dibujar();
     };
     gsap.set('.retrato', { autoAlpha: 0 });
-    gsap.to(estado, {
+    const encendido = gsap.to(estado, {
       entrada: 1, duration: 1.4, ease: 'power2.inOut', onUpdate: pintar,
       onComplete: () => { if (dos) gsap.set('.retrato', { autoAlpha: 1 }); },
     });
-    gsap.fromTo('h1', { '--ancho': ESTRECHO, opacity: 0 }, { '--ancho': ANCHO, opacity: 1, duration: 1.5, delay: 0.35, ease: 'power3.inOut' });
-    gsap.from('.portada-texto > :not(h1)', { y: 24, opacity: 0, duration: 0.8, stagger: 0.09, delay: 0.9, ease: 'power3.out' });
+    const nombre = gsap.fromTo('h1', { '--ancho': ESTRECHO, opacity: 0 }, { '--ancho': ANCHO, opacity: 1, duration: 1.5, delay: 0.35, ease: 'power3.inOut' });
+    const textos = gsap.from('.portada-texto > :not(h1)', { y: 24, opacity: 0, duration: 0.8, stagger: 0.09, delay: 0.9, ease: 'power3.out' });
+    if (!conEntrada) [encendido, nombre, textos].forEach((a) => a.totalProgress(1));
 
     const senal = gsap.fromTo(portada, { onda: 0 }, {
       onda: 1, duration: 3.4, ease: 'none', delay: 1.8, repeat: -1, repeatDelay: 1.8, onUpdate: pintar,
@@ -211,15 +221,15 @@ const iniciar = () => {
       y: 40, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 92%' },
     }));
 
-    /* Experiencia: la card anterior se retira cuando llega la siguiente */
+    /* Experiencia: la card anterior se retira mientras sube la siguiente, que se lee ya sola */
     const puestos = $$('.recorrido > li');
     puestos.slice(0, -1).forEach((li, i) => gsap.to(li.firstElementChild, {
       scale: 0.92, opacity: 0, ease: 'power1.in',
-      scrollTrigger: { trigger: puestos[i + 1], start: 'top 60%', end: 'top 12%', scrub: true },
+      scrollTrigger: { trigger: puestos[i + 1], start: 'top 80%', end: 'top 40%', scrub: true },
     }));
 
     const anio = $('.anio');
-    const cuenta = { valor: 2013 };
+    const cuenta = { valor: +anio.textContent };
     const irA = (li) => gsap.to(cuenta, {
       valor: +li.dataset.anio, duration: 0.6, ease: 'power2.out', overwrite: true,
       onUpdate: () => { anio.textContent = Math.round(cuenta.valor); },
@@ -239,7 +249,50 @@ const iniciar = () => {
     });
 
     return () => raiz.classList.remove('mov');
-  });
+  };
+  const animar = () => {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: reduce)', sinMovimiento);
+    mm.add({ mov: '(prefers-reduced-motion: no-preference)', dos: '(min-width: 60.01rem)' }, conMovimiento);
+    return mm;
+  };
+  let animaciones = animar();
+
+  /* Idioma: los textos cambian de largo, así que se desarma todo, se traduce y se vuelve a medir */
+  const traducir = (idioma) => {
+    // La lectura sigue en el mismo punto de la misma sección
+    const linea = innerHeight * 0.45, alInicio = scrollY < 1;
+    const leyendo = capitulos.findLast((c) => c.getBoundingClientRect().top <= linea) ?? capitulos[0];
+    const antes = leyendo.getBoundingClientRect();
+    const avance = (linea - antes.top) / antes.height;
+
+    animaciones.revert();
+    Idioma.aplicar(idioma);
+    reservarNegrita();
+    ajustarTitulares();
+    ajustarPila();
+    conEntrada = false;
+    animaciones = animar();
+    conEntrada = true;
+
+    const ahora = leyendo.getBoundingClientRect();
+    scrollTo({ top: alInicio ? 0 : scrollY + ahora.top + avance * ahora.height - linea, behavior: 'instant' });
+    ScrollTrigger.refresh();
+    // Lo que ya se había recorrido aparece terminado, sin repetir su animación
+    ScrollTrigger.getAll().forEach((t) => {
+      if (t.vars.scrub) t.getTween()?.progress?.(1); // con scrub: true no hay animación pendiente
+      else if (t.progress > 0) t.animation?.progress(1);
+    });
+    ubicar();
+  };
+  $$('[data-idioma]').forEach((b) => b.addEventListener('click', () => {
+    const { idioma } = b.dataset;
+    if (idioma === Idioma.actual) return;
+    Idioma.guardar(idioma);
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (quieto || !document.startViewTransition) traducir(idioma);
+    else document.startViewTransition(() => traducir(idioma));
+  }));
 
   /* Filtro de habilidades */
   $$('[data-filtro]').forEach((b) => b.addEventListener('click', () => {
